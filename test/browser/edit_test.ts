@@ -116,6 +116,9 @@ test("reduced motion keeps the exported eyes still", async () => {
 
 test("an exported SVG is valid XML and opens again with one pair of eyes", async () => {
   const { page } = await editor.open();
+  const place = () =>
+    Promise.all(["x", "y", "size"].map((n) => value(page, n)));
+  const first = await place();
   const svg = await save(page, "#save-svg");
   const parsed = await page.evaluate((text) => {
     const xml = new DOMParser().parseFromString(text, "image/svg+xml");
@@ -123,6 +126,8 @@ test("an exported SVG is valid XML and opens again with one pair of eyes", async
   }, svg);
   expect(parsed).toEqual(["svg", 2]);
   await upload(page, "again", svg);
+  // The old eyes would get in the way of the suggestion if they stayed.
+  expect(await place()).toEqual(first);
   expect((await save(page, "#save-svg")).match(/data-googly/g)).toHaveLength(1);
   expect(await eyesIn(page)).toContain("translate");
   await page.close();

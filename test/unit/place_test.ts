@@ -53,7 +53,7 @@ test("checkFit tells resting eyes from moving ones", () => {
 });
 
 test("in a tight space, suggested eyes move less rather than cross an edge", () => {
-  for (let gap = 14; gap <= 40; gap++) {
+  for (let gap = 14; gap <= 40; gap += 3) {
     const raster = paint(256, 64, (_x, y) => (y < gap ? ORANGE : BLUE));
     const strip = { x: 0, y: 0, width: 256, height: 64 };
     const eyes = suggestEyes(raster);

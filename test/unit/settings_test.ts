@@ -5,6 +5,7 @@ import {
   clampSetting,
   type EyeSettings,
   RANGES,
+  SHAPES,
   withShape,
   withSize,
 } from "../../src/settings.ts";
@@ -31,9 +32,22 @@ test("clampSetting keeps values inside the slider's range", () => {
 
 test("toConfig scales to the longer side and keeps the file's origin", () => {
   const config = toConfig(settings, { x: -12, y: 100, width: 24, height: 12 });
-  expect(config).toMatchObject({ x: 0, y: 116.8, width: 1.92, height: 3.84 });
-  expect(config.corner).toBeCloseTo(config.width / 2);
-  expect(config.travelX).toBeCloseTo(1.2);
+  expect(config).toEqual({
+    x: 0,
+    y: 116.8,
+    width: 1.92,
+    height: 3.84,
+    gap: 4.8,
+    corner: 0.96,
+    tilt: 0,
+    lean: 0,
+    color: "#fffaf0",
+    travelX: 1.2,
+    travelY: 0.42,
+    turn: 5,
+    reach: 7.92,
+    blink: true,
+  });
 });
 
 test("withSize keeps the proportions of the pair", () => {
@@ -42,11 +56,23 @@ test("withSize keeps the proportions of the pair", () => {
 });
 
 test("withShape keeps the place and the area", () => {
-  const shape = { width: 1, gap: 1.5, round: 50, tilt: 3, lean: 4 };
+  const shape = { width: 0.4, gap: 1.5, round: 50, tilt: 3, lean: 4 };
   const next = withShape(settings, shape);
   expect(next.width * next.height).toBeCloseTo(8 * 16);
+  expect(next.width).toBeCloseTo(next.height * 0.4);
   expect(next.gap).toBeCloseTo(next.height * 1.5);
   expect(next).toMatchObject({ x: 50, y: 70, round: 50, tilt: 3, lean: 4 });
+});
+
+test("every kind of eyes keeps its proportions, and the two never touch", () => {
+  for (const [name, shape] of Object.entries(SHAPES)) {
+    const next = withShape(settings, shape);
+    expect([name, next.width / next.height]).toEqual([
+      name,
+      expect.closeTo(shape.width, 3),
+    ]);
+    expect(next.gap).toBeGreaterThan(next.width);
+  }
 });
 
 test("the pair turns to point at the pointer, and is level straight across", () => {
