@@ -1,0 +1,263 @@
+/* Wazoo's compact style: https://wazoo.dev/DESIGN.md. Use --wz-* tokens. */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 600;
+  font-display: swap;
+  src: url("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2");
+}
+
+:root {
+  color-scheme: light dark;
+  /* Controls need 3:1 against the page, which hairlines don't have. */
+  --control: light-dark(#8a8272, #6b6b6b);
+  accent-color: var(--wz-primary);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--wz-bg);
+  color: var(--wz-text);
+  font: var(--wz-text-body) / var(--wz-leading-body) var(--wz-font-body);
+  letter-spacing: var(--wz-tracking-body);
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wz-space-2);
+  padding: var(--wz-space-3) var(--wz-space-4);
+}
+header p {
+  flex: 1;
+  margin: 0 var(--wz-space-2);
+}
+h1,
+legend {
+  margin: 0;
+  padding: 0;
+  color: var(--wz-heading);
+  font-family: var(--wz-font-heading);
+  font-size: var(--wz-text-h3);
+  font-weight: 600;
+  letter-spacing: var(--wz-tracking-heading);
+}
+h1 {
+  font-size: var(--wz-text-h1);
+}
+a {
+  color: var(--wz-primary-text);
+}
+main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 23rem;
+  min-height: 0;
+}
+
+#stage {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+#stage[data-cursor="grab"] {
+  cursor: grab;
+}
+#stage[data-cursor="grabbing"] {
+  cursor: grabbing;
+}
+.art {
+  position: absolute;
+  inset: 12%;
+}
+.guide {
+  position: absolute;
+  inset: 0 auto;
+  border-left: 1px dashed var(--wz-violet);
+}
+[data-dropping] #stage {
+  outline: 3px solid var(--wz-focus);
+  outline-offset: -3px;
+}
+
+#panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wz-space-6);
+  overflow-y: auto;
+  padding: var(--wz-space-4);
+}
+#panel p {
+  margin: 0;
+}
+fieldset {
+  display: grid;
+  gap: var(--wz-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  margin-bottom: var(--wz-space-2);
+}
+.soft {
+  color: var(--wz-text-muted);
+}
+#name {
+  color: var(--wz-heading);
+  overflow-wrap: anywhere;
+}
+#message {
+  color: var(--wz-heading);
+}
+#message:empty {
+  display: none;
+}
+#fit::before {
+  content: "✓ ";
+}
+#fit:not([data-fit="fits"]) {
+  color: var(--wz-status-attention);
+}
+#fit:not([data-fit="fits"])::before {
+  content: "! ";
+}
+
+button,
+.button {
+  position: relative;
+  padding: var(--wz-space-2) var(--wz-space-3);
+  background: var(--wz-surface);
+  border: 1px solid var(--control);
+  border-radius: var(--wz-radius);
+  color: var(--wz-heading);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+button:hover,
+.button:hover {
+  border-color: var(--wz-primary);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.primary,
+.button.primary {
+  background: var(--wz-primary);
+  border-color: var(--wz-primary);
+  color: var(--wz-void-hex);
+  font-weight: 600;
+}
+:focus-visible,
+.button:focus-within {
+  outline: 2px solid var(--wz-focus);
+  outline-offset: 2px;
+}
+#file {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wz-space-2);
+}
+#shapes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--wz-space-2);
+}
+#shapes button {
+  padding: var(--wz-space-2) 0;
+}
+#shapes svg {
+  display: block;
+  width: 100%;
+  height: 2.25rem;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: var(--wz-space-2);
+}
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+input[type="range"] {
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+}
+input[type="number"] {
+  width: 100%;
+  padding: var(--wz-space-1) var(--wz-space-2);
+  background: var(--wz-surface);
+  border: 1px solid var(--control);
+  border-radius: var(--wz-radius);
+  color: var(--wz-heading);
+  font: inherit;
+}
+input[type="color"] {
+  width: 4.5rem;
+  height: 2.25rem;
+  padding: 3px;
+  background: var(--wz-surface);
+  border: 1px solid var(--control);
+  border-radius: var(--wz-radius);
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+@media (max-width: 760px) {
+  header p {
+    order: 1;
+    flex-basis: 100%;
+    margin: 0;
+  }
+  h1 {
+    flex: 1;
+  }
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 42vh minmax(0, 1fr);
+  }
+  /* iOS zooms the page when a smaller field gets focus. */
+  input[type="number"] {
+    font-size: 1rem;
+  }
+}

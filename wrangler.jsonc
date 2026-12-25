@@ -1,0 +1,21 @@
+// Cloudflare Workers config for googly.wazoo.dev. Static assets only.
+// Workers Builds needs this build command: bun run build
+// Its token can change other Workers, so pull request builds stay off.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "googly",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "_site" },
+  "workers_dev": false,
+  "preview_urls": true,
+  "previews": {},
+  "routes": [
+    { "pattern": "googly.wazoo.dev", "custom_domain": true },
+    {
+      "pattern": "preview.googly.wazoo.dev",
+      "custom_domain": true,
+      "previews_enabled": true,
+      "enabled": false,
+    },
+  ],
+}

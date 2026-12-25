@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-wz-density="compact">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Googly: put eyes on any SVG</title>
+    <meta
+      name="description"
+      content="Drop in a logo, line up its eyes and export it. Free, and your file never leaves your browser."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./ui/tokens.css" />
+    <link rel="stylesheet" href="./ui/site.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Googly</h1>
+      <p>Put eyes on any SVG. Your file never leaves your browser.</p>
+      <button type="button" id="undo" disabled>Undo</button>
+      <button type="button" id="redo" disabled>Redo</button>
+      <label class="button primary">
+        Open SVG
+        <input type="file" id="file" accept=".svg,image/svg+xml" />
+      </label>
+    </header>
+    <main>
+      <section id="stage" aria-label="Preview"></section>
+      <div id="panel">
+        <p id="message" role="status"></p>
+        <fieldset>
+          <legend>Eyes</legend>
+          <div id="shapes"></div>
+          <label class="line"
+            >Eye color <input type="color" id="color"
+          /></label>
+        </fieldset>
+        <fieldset id="group-place">
+          <legend>Place</legend>
+          <p class="soft">Drag the eyes, or set them exactly.</p>
+          <div class="buttons">
+            <button type="button" id="suggest">Suggest a spot</button>
+            <button type="button" id="center">Center</button>
+          </div>
+        </fieldset>
+        <p id="fit" role="status"></p>
+        <fieldset id="group-size">
+          <legend>Size</legend>
+        </fieldset>
+        <fieldset id="group-angle">
+          <legend>Angle</legend>
+        </fieldset>
+        <fieldset id="group-motion">
+          <legend>Motion</legend>
+          <label class="line">Blink <input type="checkbox" id="blink" /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Export</legend>
+          <p class="soft">
+            <span id="name"></span>. The page and snippet follow the pointer.
+            The SVG has still eyes.
+          </p>
+          <label class="line"
+            >Page color <input type="color" id="background" value="#14110d"
+          /></label>
+          <div class="buttons">
+            <button type="button" id="save-page" class="primary">
+              Download page
+            </button>
+            <button type="button" id="copy">Copy snippet</button>
+            <button type="button" id="save-svg">Download SVG</button>
+          </div>
+        </fieldset>
+        <p class="soft">
+          Made by <a href="https://wazoo.dev">Wazoo</a>.
+          <a href="https://github.com/wazootech/googly">Source</a>
+        </p>
+      </div>
+    </main>
+    <script type="module" src="./app.ts"></script>
+  </body>
+</html>
