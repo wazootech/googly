@@ -60,3 +60,31 @@ test("in a tight space, suggested eyes move less rather than cross an edge", () 
     expect(checkFit(raster, strip, toConfig(eyes, strip))).toBe("fits");
   }
 });
+
+test("eyes on a plain square are as large as allowed, in its middle", () => {
+  const eyes = suggestEyes(paint(200, 200, () => ORANGE));
+  expect(eyes).toMatchObject({ x: 50, height: 22, blink: true });
+  expect(eyes.y).toBeCloseTo(50, 0);
+  expect(eyes.width / eyes.height).toBeCloseTo(0.56);
+  expect(eyes.gap / eyes.height).toBeCloseTo(1.22);
+  expect(eyes.travel).toBeCloseTo(22 * 0.38);
+});
+
+test("eyes move off the center line when only one side has room", () => {
+  const raster = paint(200, 200, (x) =>
+    x < 90 && x % 4 < 2 ? BLUE : x < 90 ? [255, 255, 255] : ORANGE,
+  );
+  const eyes = suggestEyes(raster);
+  expect(eyes.x).toBeGreaterThan(60);
+  expect(checkFit(raster, box, toConfig(eyes, box))).toBe("fits");
+});
+
+test("a thin line beside an eye makes it move less", () => {
+  // Too thin to rule out the spot, but an eye that slid over it would show.
+  const raster = paint(200, 200, (x) => (x === 98 ? BLUE : ORANGE));
+  const eyes = suggestEyes(raster);
+  expect(eyes.height).toBe(22);
+  expect(eyes.travel).toBeLessThan(22 * 0.38);
+  expect(eyes.travel).toBeGreaterThan(1);
+  expect(checkFit(raster, box, toConfig(eyes, box))).toBe("fits");
+});
